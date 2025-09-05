@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Учебный портал</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body { font-family: sans-serif; padding: 20px; }
+    button { padding: 10px 20px; border: none; border-radius: 8px; background: #0088cc; color: white; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Привет, <span id="user"></span>!</h1>
+  <p>Это твой личный кабинет.</p>
+  <input id="dataInput" type="text" placeholder="Введи данные" />
+  <button onclick="sendData()">Отправить данные</button>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.expand();
+
+    document.getElementById("user").innerText = tg.initDataUnsafe.user.first_name;
+
+    function sendData() {
+      const data = document.getElementById("dataInput").value;
+      tg.sendData(data);
+      alert("Данные отправлены в бота!");
+    }
+  </script>
+</body>
+</html>
